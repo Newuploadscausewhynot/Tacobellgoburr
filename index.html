@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+
+<!-- Burrito Ultimate Game Stash file--> 
+<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
+
+
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Burrito Bison</title>
+    
+    <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/BurritoBison-main/">
+    
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        /* FIXED: Changed ID to match the div below (#gameContainer) */
+        #gameContainer {
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            margin: 0 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Force canvas inside gameContainer to fit */
+        #gameContainer canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+
+    <script>
+      window.fileMergerConfig = {
+        files: [
+          // Only include files here that are ACTUALLY split into .part1, .part2
+          { name: 'burrito-bison-ll.data.unityweb', parts: 2 }, 
+          { name: 'burrito-bison-ll.asm.code.unityweb', parts: 2 },
+          { name: 'burrito-bison-ll.asm.memory.unityweb', parts: 1 },
+          { name: 'burrito-bison-ll.asm.framework.unityweb', parts: 1 },
+          // REMOVED framework and memory. 
+          // Only add them back if you actually split them into .part1 files.
+          // If they are standard files <50MB, let the browser load them normally.
+        ],
+        basePath: '', 
+        debug: true
+      };  
+    </script>
+
+    <script>
+    (function() {
+      'use strict';
+      const defaultConfig = { files: [], basePath: '', debug: true };
+      const config = Object.assign({}, defaultConfig, window.fileMergerConfig || {});
+      window.mergedFiles = window.mergedFiles || {};
+      const mergeStatus = {};
